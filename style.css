@@ -90,6 +90,38 @@ body {
 .section__title { font-size: 1.5rem; margin:0 0 .25rem; }
 .section__desc, .muted { color: hsl(var(--muted)); }
 .narrow { max-width: 800px; }
+.about__grid {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: 1fr; /* default HP: atas-bawah */
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .about__grid {
+    grid-template-columns: 1fr 250px; /* kiri teks, kanan foto */
+  }
+}
+
+.about__text { text-align: left; }
+
+.about__image {
+  display: flex;
+  justify-content: center;
+}
+
+.about__image img {
+  width: 200px;
+  height: 260px;       /* biar agak lonjong */
+  object-fit: cover;
+  border-radius: 30%;  /* oval/rounded */
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s ease;
+}
+
+.about__image img:hover {
+  transform: scale(1.05);
+}
 
 /* Grid & Card */
 .grid { display:grid; gap: 18px; grid-template-columns: 1fr; }
